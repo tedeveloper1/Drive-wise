@@ -1,9 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Fuel, Settings2, Users, Calendar, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Vehicle, getVehicleWithDetails } from '@/data/mockData';
-import { useState } from 'react';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -33,12 +33,18 @@ export function VehicleCard({ vehicle, variant = 'default' }: VehicleCardProps) 
             alt={`${details.brand?.brand_name} ${details.model?.model_name}`}
             className="w-full h-full object-cover"
           />
-          <button 
-            onClick={() => setIsFavorite(!isFavorite)}
-            className="absolute top-3 right-3 w-9 h-9 rounded-full bg-card/90 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform"
-          >
-            <Heart className={`w-4 h-4 ${isFavorite ? 'fill-destructive text-destructive' : 'text-muted-foreground'}`} />
-          </button>
+        <button 
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            setIsFavorite(!isFavorite);
+          }}
+          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-card/90 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform"
+          aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          aria-pressed={isFavorite}
+        >
+          <Heart className={`w-4 h-4 ${isFavorite ? 'fill-destructive text-destructive' : 'text-muted-foreground'}`} />
+        </button>
           <div className="absolute top-3 left-3 flex gap-2">
             {listingBadge && <Badge variant={listingBadge}>{vehicle.listing_type === 'rent' ? 'For Rent' : 'For Sale'}</Badge>}
             <Badge variant={statusVariant[vehicle.status]}>{vehicle.status}</Badge>
@@ -85,12 +91,18 @@ export function VehicleCard({ vehicle, variant = 'default' }: VehicleCardProps) 
           alt={`${details.brand?.brand_name} ${details.model?.model_name}`}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <button 
-          onClick={() => setIsFavorite(!isFavorite)}
-          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-card/90 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform"
-        >
-          <Heart className={`w-4 h-4 ${isFavorite ? 'fill-destructive text-destructive' : 'text-muted-foreground'}`} />
-        </button>
+      <button 
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          setIsFavorite(!isFavorite);
+        }}
+        className="absolute top-3 right-3 w-9 h-9 rounded-full bg-card/90 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform"
+        aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        aria-pressed={isFavorite}
+      >
+        <Heart className={`w-4 h-4 ${isFavorite ? 'fill-destructive text-destructive' : 'text-muted-foreground'}`} />
+      </button>
         <div className="absolute top-3 left-3 flex gap-2">
           {listingBadge && <Badge variant={listingBadge}>{vehicle.listing_type === 'rent' ? 'For Rent' : 'For Sale'}</Badge>}
         </div>

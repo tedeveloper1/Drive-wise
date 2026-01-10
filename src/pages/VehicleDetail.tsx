@@ -114,14 +114,18 @@ export default function VehicleDetailPage() {
                   {vehicle.images.length > 1 && (
                     <>
                       <button 
+                        type="button"
                         onClick={() => setCurrentImage(i => i === 0 ? vehicle.images.length - 1 : i - 1)}
                         className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors"
+                        aria-label="Previous image"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
                       <button 
+                        type="button"
                         onClick={() => setCurrentImage(i => i === vehicle.images.length - 1 ? 0 : i + 1)}
                         className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors"
+                        aria-label="Next image"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>
@@ -137,12 +141,19 @@ export default function VehicleDetailPage() {
                   {/* Actions */}
                   <div className="absolute top-4 right-4 flex gap-2">
                     <button 
+                      type="button"
                       onClick={() => setIsFavorite(!isFavorite)}
                       className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors"
+                      aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                      aria-pressed={isFavorite}
                     >
                       <Heart className={`w-5 h-5 ${isFavorite ? 'fill-destructive text-destructive' : ''}`} />
                     </button>
-                    <button className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors">
+                    <button 
+                      type="button"
+                      className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors"
+                      aria-label="Share this vehicle"
+                    >
                       <Share2 className="w-5 h-5" />
                     </button>
                   </div>
@@ -150,14 +161,17 @@ export default function VehicleDetailPage() {
 
                 {/* Thumbnails */}
                 {vehicle.images.length > 1 && (
-                  <div className="flex gap-3 overflow-x-auto pb-2">
+                  <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide" role="group" aria-label="Image gallery">
                     {vehicle.images.map((image, index) => (
                       <button
                         key={index}
+                        type="button"
                         onClick={() => setCurrentImage(index)}
                         className={`flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition-colors ${
                           currentImage === index ? 'border-primary' : 'border-transparent'
                         }`}
+                        aria-label={`View image ${index + 1}`}
+                        aria-current={currentImage === index ? 'true' : undefined}
                       >
                         <img src={image} alt="" className="w-full h-full object-cover" />
                       </button>

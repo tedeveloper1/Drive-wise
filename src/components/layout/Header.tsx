@@ -125,8 +125,12 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            type="button"
+            className="md:hidden p-2 rounded-lg hover:bg-secondary/50 transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
             {mobileMenuOpen ? (
               <X className={`w-6 h-6 ${isHome ? 'text-white' : 'text-foreground'}`} />
@@ -138,7 +142,7 @@ export function Header() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border/20 animate-fade-in">
+          <nav id="mobile-menu" className="md:hidden py-4 border-t border-border/20 animate-fade-in" aria-label="Mobile navigation">
             <div className="flex flex-col gap-2">
               {navigation.map((item) => (
                 <Link
@@ -163,7 +167,7 @@ export function Header() {
                 </Button>
               </div>
             </div>
-          </div>
+          </nav>
         )}
       </nav>
     </header>

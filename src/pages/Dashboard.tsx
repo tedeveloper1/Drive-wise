@@ -73,14 +73,43 @@ export default function UserDashboard() {
     <div className="min-h-screen bg-surface-sunken">
       <Header />
       
-      <div className="pt-20 flex">
-        {/* Sidebar */}
-        <aside className="hidden lg:block w-64 fixed left-0 top-20 bottom-0 bg-card border-r border-border p-6">
+      <div className="pt-20 flex flex-col lg:flex-row">
+        {/* Mobile Navigation */}
+        <nav className="lg:hidden overflow-x-auto border-b border-border bg-card px-4 py-3 scrollbar-hide" aria-label="Dashboard navigation">
+          <div className="flex gap-2">
+            {sidebarLinks.map((link) => {
+              const isActive = location.pathname === link.href || 
+                (link.href !== '/dashboard' && location.pathname.startsWith(link.href));
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                    isActive 
+                      ? 'bg-primary text-primary-foreground' 
+                      : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+                  }`}
+                >
+                  <link.icon className="w-4 h-4" />
+                  <span>{link.label}</span>
+                  {link.badge && (
+                    <Badge variant={isActive ? 'secondary' : 'default'} className="text-xs ml-1">
+                      {link.badge}
+                    </Badge>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Sidebar - Desktop */}
+        <aside className="hidden lg:block w-64 fixed left-0 top-20 bottom-0 bg-card border-r border-border p-6" aria-label="Dashboard sidebar">
           {/* User Profile */}
           <div className="flex items-center gap-3 mb-8 pb-6 border-b border-border">
             <img 
               src={currentUser.avatar} 
-              alt={currentUser.name}
+              alt=""
               className="w-12 h-12 rounded-full object-cover"
             />
             <div>
@@ -90,7 +119,7 @@ export default function UserDashboard() {
           </div>
 
           {/* Navigation */}
-          <nav className="space-y-1">
+          <nav className="space-y-1" aria-label="Dashboard links">
             {sidebarLinks.map((link) => {
               const isActive = location.pathname === link.href || 
                 (link.href !== '/dashboard' && location.pathname.startsWith(link.href));
@@ -103,6 +132,7 @@ export default function UserDashboard() {
                       ? 'bg-primary text-primary-foreground' 
                       : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
                   }`}
+                  aria-current={isActive ? 'page' : undefined}
                 >
                   <link.icon className="w-5 h-5" />
                   <span className="flex-1">{link.label}</span>
