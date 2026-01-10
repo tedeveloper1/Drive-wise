@@ -156,6 +156,7 @@ export default function VehiclesPage() {
                 className="pl-12 h-12"
                 value={searchQuery}
                 onChange={(e) => updateFilter('q', e.target.value)}
+                aria-label="Search vehicles"
               />
             </div>
             <div className="flex gap-2">
@@ -163,23 +164,31 @@ export default function VehiclesPage() {
                 variant="outline" 
                 className="gap-2"
                 onClick={() => setShowFilters(!showFilters)}
+                aria-expanded={showFilters}
+                aria-controls="filters-sidebar"
               >
                 <SlidersHorizontal className="w-4 h-4" />
-                Filters
+                <span className="hidden sm:inline">Filters</span>
                 {activeFiltersCount > 0 && (
                   <Badge variant="default" className="ml-1">{activeFiltersCount}</Badge>
                 )}
               </Button>
-              <div className="flex border border-border rounded-lg overflow-hidden">
+              <div className="flex border border-border rounded-lg overflow-hidden" role="group" aria-label="View mode">
                 <button
+                  type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`p-3 ${viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'bg-background hover:bg-secondary'}`}
+                  className={`p-3 transition-colors ${viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'bg-background hover:bg-secondary'}`}
+                  aria-label="Grid view"
+                  aria-pressed={viewMode === 'grid'}
                 >
                   <Grid3X3 className="w-5 h-5" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setViewMode('list')}
-                  className={`p-3 ${viewMode === 'list' ? 'bg-primary text-primary-foreground' : 'bg-background hover:bg-secondary'}`}
+                  className={`p-3 transition-colors ${viewMode === 'list' ? 'bg-primary text-primary-foreground' : 'bg-background hover:bg-secondary'}`}
+                  aria-label="List view"
+                  aria-pressed={viewMode === 'list'}
                 >
                   <List className="w-5 h-5" />
                 </button>
@@ -207,7 +216,7 @@ export default function VehiclesPage() {
           <div className="flex gap-8">
             {/* Filters Sidebar */}
             {showFilters && (
-              <aside className="hidden lg:block w-72 flex-shrink-0">
+              <aside id="filters-sidebar" className="hidden lg:block w-72 flex-shrink-0" aria-label="Vehicle filters">
                 <div className="glass-card p-6 sticky top-28">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="font-display font-bold">Filters</h3>
@@ -222,12 +231,12 @@ export default function VehiclesPage() {
                     {/* Brand Filter */}
                     <div>
                       <label className="text-sm font-medium mb-2 block">Brand</label>
-                      <Select value={selectedBrand} onValueChange={(v) => updateFilter('brand', v)}>
-                        <SelectTrigger>
+                      <Select value={selectedBrand || "all"} onValueChange={(v) => updateFilter('brand', v === 'all' ? '' : v)}>
+                        <SelectTrigger aria-label="Filter by brand">
                           <SelectValue placeholder="All Brands" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="">All Brands</SelectItem>
+                          <SelectItem value="all">All Brands</SelectItem>
                           {brands.map((brand) => (
                             <SelectItem key={brand.id} value={brand.id}>
                               {brand.brand_name}
@@ -240,12 +249,12 @@ export default function VehiclesPage() {
                     {/* Body Type Filter */}
                     <div>
                       <label className="text-sm font-medium mb-2 block">Body Type</label>
-                      <Select value={selectedBody} onValueChange={(v) => updateFilter('body', v)}>
-                        <SelectTrigger>
+                      <Select value={selectedBody || "all"} onValueChange={(v) => updateFilter('body', v === 'all' ? '' : v)}>
+                        <SelectTrigger aria-label="Filter by body type">
                           <SelectValue placeholder="All Types" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="">All Types</SelectItem>
+                          <SelectItem value="all">All Types</SelectItem>
                           {bodyTypes.map((type) => (
                             <SelectItem key={type.id} value={type.id}>
                               {type.name}
@@ -258,12 +267,12 @@ export default function VehiclesPage() {
                     {/* Engine Type Filter */}
                     <div>
                       <label className="text-sm font-medium mb-2 block">Engine Type</label>
-                      <Select value={selectedEngine} onValueChange={(v) => updateFilter('engine', v)}>
-                        <SelectTrigger>
+                      <Select value={selectedEngine || "all"} onValueChange={(v) => updateFilter('engine', v === 'all' ? '' : v)}>
+                        <SelectTrigger aria-label="Filter by engine type">
                           <SelectValue placeholder="All Engines" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="">All Engines</SelectItem>
+                          <SelectItem value="all">All Engines</SelectItem>
                           {engineTypes.map((type) => (
                             <SelectItem key={type.id} value={type.id}>
                               {type.name}
@@ -276,12 +285,12 @@ export default function VehiclesPage() {
                     {/* Transmission Filter */}
                     <div>
                       <label className="text-sm font-medium mb-2 block">Transmission</label>
-                      <Select value={selectedTransmission} onValueChange={(v) => updateFilter('transmission', v)}>
-                        <SelectTrigger>
+                      <Select value={selectedTransmission || "all"} onValueChange={(v) => updateFilter('transmission', v === 'all' ? '' : v)}>
+                        <SelectTrigger aria-label="Filter by transmission">
                           <SelectValue placeholder="All Types" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="">All Types</SelectItem>
+                          <SelectItem value="all">All Types</SelectItem>
                           {transmissionTypes.map((type) => (
                             <SelectItem key={type.id} value={type.id}>
                               {type.name}
@@ -294,12 +303,12 @@ export default function VehiclesPage() {
                     {/* Drive Type Filter */}
                     <div>
                       <label className="text-sm font-medium mb-2 block">Drive Type</label>
-                      <Select value={selectedDrive} onValueChange={(v) => updateFilter('drive', v)}>
-                        <SelectTrigger>
+                      <Select value={selectedDrive || "all"} onValueChange={(v) => updateFilter('drive', v === 'all' ? '' : v)}>
+                        <SelectTrigger aria-label="Filter by drive type">
                           <SelectValue placeholder="All Types" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="">All Types</SelectItem>
+                          <SelectItem value="all">All Types</SelectItem>
                           {driveTypes.map((type) => (
                             <SelectItem key={type.id} value={type.id}>
                               {type.name}

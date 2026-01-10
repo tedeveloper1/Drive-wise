@@ -64,8 +64,11 @@ export function HeroSection() {
         <div className="max-w-4xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <div className="glass-card p-2 md:p-3">
             {/* Tabs */}
-            <div className="flex gap-1 mb-4 md:mb-6 bg-secondary/50 rounded-lg p-1 w-fit mx-auto">
+            <div className="flex gap-1 mb-4 md:mb-6 bg-secondary/50 rounded-lg p-1 w-fit mx-auto" role="tablist">
               <button
+                type="button"
+                role="tab"
+                aria-selected={listingType === 'buy'}
                 onClick={() => setListingType('buy')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all ${
                   listingType === 'buy' 
@@ -77,6 +80,9 @@ export function HeroSection() {
                 Buy a Car
               </button>
               <button
+                type="button"
+                role="tab"
+                aria-selected={listingType === 'rent'}
                 onClick={() => setListingType('rent')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all ${
                   listingType === 'rent' 
@@ -91,11 +97,12 @@ export function HeroSection() {
 
             {/* Search Fields */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-4">
-              <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-                <SelectTrigger className="h-12 md:h-14 bg-background/80 border-border/50">
+              <Select value={selectedBrand || "none"} onValueChange={(v) => setSelectedBrand(v === 'none' ? '' : v)}>
+                <SelectTrigger className="h-12 md:h-14 bg-background/80 border-border/50" aria-label="Select brand">
                   <SelectValue placeholder="Select Brand" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="none">All Brands</SelectItem>
                   {brands.map((brand) => (
                     <SelectItem key={brand.id} value={brand.id}>
                       {brand.brand_name}
@@ -104,11 +111,12 @@ export function HeroSection() {
                 </SelectContent>
               </Select>
 
-              <Select value={selectedBodyType} onValueChange={setSelectedBodyType}>
-                <SelectTrigger className="h-12 md:h-14 bg-background/80 border-border/50">
+              <Select value={selectedBodyType || "none"} onValueChange={(v) => setSelectedBodyType(v === 'none' ? '' : v)}>
+                <SelectTrigger className="h-12 md:h-14 bg-background/80 border-border/50" aria-label="Select body type">
                   <SelectValue placeholder="Body Type" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="none">All Types</SelectItem>
                   {bodyTypes.map((type) => (
                     <SelectItem key={type.id} value={type.id}>
                       {type.name}
@@ -117,11 +125,12 @@ export function HeroSection() {
                 </SelectContent>
               </Select>
 
-              <Select value={priceRange} onValueChange={setPriceRange}>
-                <SelectTrigger className="h-12 md:h-14 bg-background/80 border-border/50">
+              <Select value={priceRange || "none"} onValueChange={(v) => setPriceRange(v === 'none' ? '' : v)}>
+                <SelectTrigger className="h-12 md:h-14 bg-background/80 border-border/50" aria-label="Select price range">
                   <SelectValue placeholder="Price Range" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="none">Any Price</SelectItem>
                   <SelectItem value="0-30000">Under $30,000</SelectItem>
                   <SelectItem value="30000-60000">$30,000 - $60,000</SelectItem>
                   <SelectItem value="60000-100000">$60,000 - $100,000</SelectItem>

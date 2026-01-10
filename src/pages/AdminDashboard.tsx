@@ -57,9 +57,33 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-surface-sunken">
       <Header />
       
-      <div className="pt-20 flex">
-        {/* Sidebar */}
-        <aside className="hidden lg:block w-64 fixed left-0 top-20 bottom-0 bg-foreground text-background p-6 overflow-y-auto">
+      <div className="pt-20 flex flex-col lg:flex-row">
+        {/* Mobile Navigation */}
+        <nav className="lg:hidden overflow-x-auto border-b border-border bg-foreground px-4 py-3 scrollbar-hide" aria-label="Admin navigation">
+          <div className="flex gap-2">
+            {sidebarLinks.map((link) => {
+              const isActive = location.pathname === link.href || 
+                (link.href !== '/admin' && location.pathname.startsWith(link.href));
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                    isActive 
+                      ? 'bg-primary text-primary-foreground' 
+                      : 'bg-background/10 text-background/80 hover:bg-background/20'
+                  }`}
+                >
+                  <link.icon className="w-4 h-4" />
+                  <span>{link.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Sidebar - Desktop */}
+        <aside className="hidden lg:block w-64 fixed left-0 top-20 bottom-0 bg-foreground text-background p-6 overflow-y-auto" aria-label="Admin sidebar">
           {/* Admin Badge */}
           <div className="flex items-center gap-3 mb-8 pb-6 border-b border-background/10">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
@@ -72,7 +96,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* Navigation */}
-          <nav className="space-y-1">
+          <nav className="space-y-1" aria-label="Admin links">
             {sidebarLinks.map((link) => {
               const isActive = location.pathname === link.href || 
                 (link.href !== '/admin' && location.pathname.startsWith(link.href));
@@ -85,6 +109,7 @@ export default function AdminDashboard() {
                       ? 'bg-primary text-primary-foreground' 
                       : 'text-background/70 hover:bg-background/10 hover:text-background'
                   }`}
+                  aria-current={isActive ? 'page' : undefined}
                 >
                   <link.icon className="w-5 h-5" />
                   <span className="flex-1">{link.label}</span>
