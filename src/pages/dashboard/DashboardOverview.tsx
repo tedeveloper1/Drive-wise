@@ -1,16 +1,28 @@
 import { Link } from 'react-router-dom';
-import { Car, Eye, DollarSign, Calendar, TrendingUp, PlusCircle } from 'lucide-react';
+import { Car, Eye, DollarSign, Calendar, TrendingUp, PlusCircle, Crown, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
 import { useVehicles } from '@/contexts/VehicleContext';
+import { useAdmin } from '@/contexts/AdminContext';
 
 export default function DashboardOverview() {
   const { currentUser, getUserVehicles, getVehicleDetails } = useVehicles();
+  const { canUserAddVehicle, getUserVehicleLimit, getVehicleCountByUser, pricingPlans, users } = useAdmin();
   
   const userVehicles = getUserVehicles();
   const availableVehicles = userVehicles.filter(v => v.status === 'available');
   const rentedVehicles = userVehicles.filter(v => v.status === 'rented');
   const pendingVehicles = userVehicles.filter(v => v.status === 'pending');
+
+  // Plan info
+  const adminUser = users.find(u => u.id === currentUser?.id);
+  const currentPlan = pricingPlans.find(p => p.id === adminUser?.plan_id);
+  const vehicleLimit = currentUser ? getUserVehicleLimit(currentUser.id) : 0;
+  const vehicleCount = currentUser ? getVehicleCountByUser(currentUser.id) : 0;
+  const canAdd = currentUser ? canUserAddVehicle(currentUser.id) : false;
+  const isUnlimited = vehicleLimit === -1;
+  const usagePercent = isUnlimited ? 0 : (vehicleCount / vehicleLimit) * 100;
 
   // Calculate estimated revenue
   const totalValue = userVehicles.reduce((sum, v) => sum + v.price, 0);
@@ -57,6 +69,50 @@ export default function DashboardOverview() {
         <p className="text-muted-foreground">
           Here's an overview of your listings and activity.
         </p>
+      </div>
+
+      {/* Plan Usage Card */}
+      <div className="mb-8 p-6 rounded-2xl bg-gradient-to-br from-primary/10 via-background to-accent/10 border border-border">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+              {isUnlimited ? <Crown className="w-6 h-6 text-primary" /> : <Zap className="w-6 h-6 text-primary" />}
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-semibold">{currentPlan?.name || 'Freemium'} Plan</h3>
+                <Badge variant="secondary" className="text-xs">
+                  ${currentPlan?.price || 0}/mo
+                </Badge>
+              </div>
+              {isUnlimited ? (
+                <p className="text-sm text-muted-foreground">Unlimited listings available</p>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  {vehicleCount} of {vehicleLimit} listings used
+                </p>
+              )}
+            </div>
+          </div>
+          
+          {!isUnlimited && (
+            <div className="flex-1 max-w-xs">
+              <Progress value={usagePercent} className="h-2 mb-2" />
+              <p className="text-xs text-right text-muted-foreground">
+                {vehicleLimit - vehicleCount} listings remaining
+              </p>
+            </div>
+          )}
+          
+          {!isUnlimited && (
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/pricing" className="gap-2">
+                <Crown className="w-4 h-4" />
+                Upgrade Plan
+              </Link>
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Stats Grid */}
