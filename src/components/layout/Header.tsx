@@ -26,6 +26,7 @@ const navigation = [
   { name: 'Rent', href: '/vehicles?type=rent' },
   { name: 'Sell Your Car', href: '/sell' },
   { name: 'Brands', href: '/brands' },
+  { name: 'Pricing', href: '/pricing' },
 ];
 
 // Mock auth state - in real app this would come from auth context

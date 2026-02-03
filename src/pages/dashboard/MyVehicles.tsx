@@ -10,7 +10,8 @@ import {
   Grid3X3,
   List,
   Search,
-  Filter
+  Filter,
+  AlertTriangle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -40,18 +41,25 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useVehicles } from '@/contexts/VehicleContext';
+import { useAdmin } from '@/contexts/AdminContext';
+import { PlanLimitBanner } from '@/components/dashboard/PlanLimitBanner';
+import { UpgradeModal } from '@/components/dashboard/UpgradeModal';
 import { toast } from 'sonner';
 
 export default function MyVehicles() {
-  const { getUserVehicles, getVehicleDetails, deleteVehicle, updateVehicle } = useVehicles();
+  const { getUserVehicles, getVehicleDetails, deleteVehicle, updateVehicle, currentUser } = useVehicles();
+  const { canUserAddVehicle } = useAdmin();
+  
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState('all');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [vehicleToDelete, setVehicleToDelete] = useState<string | null>(null);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const userVehicles = getUserVehicles();
+  const canAdd = currentUser ? canUserAddVehicle(currentUser.id) : false;
   
   // Filter vehicles
   const filteredVehicles = userVehicles.filter(vehicle => {
@@ -77,8 +85,25 @@ export default function MyVehicles() {
     toast.success(`Vehicle status updated to ${newStatus}`);
   };
 
+  const handleAddClick = () => {
+    if (!canAdd) {
+      setShowUpgradeModal(true);
+    }
+  };
+
   return (
     <div>
+      {/* Plan Limit Banner */}
+      <div className="mb-6">
+        <PlanLimitBanner />
+      </div>
+      
+      {/* Upgrade Modal */}
+      <UpgradeModal 
+        open={showUpgradeModal} 
+        onOpenChange={setShowUpgradeModal}
+        reason="limit_reached"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
@@ -87,12 +112,19 @@ export default function MyVehicles() {
             Manage your {userVehicles.length} listed vehicle{userVehicles.length !== 1 ? 's' : ''}
           </p>
         </div>
-        <Button asChild>
-          <Link to="/dashboard/add-vehicle">
+        {canAdd ? (
+          <Button asChild>
+            <Link to="/dashboard/add-vehicle">
+              <PlusCircle className="w-4 h-4 mr-2" />
+              Add Vehicle
+            </Link>
+          </Button>
+        ) : (
+          <Button onClick={handleAddClick}>
             <PlusCircle className="w-4 h-4 mr-2" />
             Add Vehicle
-          </Link>
-        </Button>
+          </Button>
+        )}
       </div>
 
       {/* Filters */}

@@ -9,7 +9,8 @@ import {
   DollarSign, 
   FileText,
   Plus,
-  X
+  X,
+  AlertTriangle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -25,6 +26,9 @@ import {
 } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useVehicles, NewVehicleInput } from '@/contexts/VehicleContext';
+import { useAdmin } from '@/contexts/AdminContext';
+import { PlanLimitBanner } from '@/components/dashboard/PlanLimitBanner';
+import { UpgradeModal } from '@/components/dashboard/UpgradeModal';
 import { toast } from 'sonner';
 
 const steps = [
@@ -52,6 +56,7 @@ export default function AddVehicle() {
   const navigate = useNavigate();
   const { 
     addVehicle, 
+    currentUser,
     brands, 
     vehicleModels, 
     variants, 
@@ -61,7 +66,21 @@ export default function AddVehicle() {
     driveTypes 
   } = useVehicles();
   
+  const { canUserAddVehicle, getUserVehicleLimit, getVehicleCountByUser, pricingPlans, users } = useAdmin();
+  
   const [currentStep, setCurrentStep] = useState(1);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  
+  // Check if user can add vehicle based on plan limits
+  const canAdd = currentUser ? canUserAddVehicle(currentUser.id) : false;
+  const vehicleLimit = currentUser ? getUserVehicleLimit(currentUser.id) : 0;
+  const vehicleCount = currentUser ? getVehicleCountByUser(currentUser.id) : 0;
+  const isUnlimited = vehicleLimit === -1;
+  
+  // Get current user's plan
+  const adminUser = users.find(u => u.id === currentUser?.id);
+  const currentPlan = pricingPlans.find(p => p.id === adminUser?.plan_id);
+  
   const [formData, setFormData] = useState({
     // Step 1: Vehicle Info
     brand_id: '',
@@ -227,8 +246,49 @@ export default function AddVehicle() {
     navigate('/dashboard/vehicles');
   };
 
+  // If user can't add vehicles, show upgrade prompt
+  if (!canAdd) {
+    return (
+      <div>
+        <div className="mb-8">
+          <Button variant="ghost" onClick={() => navigate('/dashboard/vehicles')} className="mb-4">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Vehicles
+          </Button>
+          <h1 className="text-2xl font-display font-bold">Add New Vehicle</h1>
+          <p className="text-muted-foreground">List your car for sale or rent</p>
+        </div>
+        
+        <div className="max-w-lg mx-auto text-center py-12">
+          <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
+            <AlertTriangle className="w-8 h-8 text-destructive" />
+          </div>
+          <h2 className="text-xl font-semibold mb-2">Listing Limit Reached</h2>
+          <p className="text-muted-foreground mb-6">
+            You've used all {vehicleLimit} vehicle listings available on your {currentPlan?.name || 'current'} plan. 
+            Upgrade to add more vehicles and unlock premium features.
+          </p>
+          <Button onClick={() => setShowUpgradeModal(true)} size="lg">
+            Upgrade Your Plan
+          </Button>
+        </div>
+        
+        <UpgradeModal 
+          open={showUpgradeModal} 
+          onOpenChange={setShowUpgradeModal}
+          reason="limit_reached"
+        />
+      </div>
+    );
+  }
+
   return (
     <div>
+      {/* Plan Limit Banner */}
+      <div className="mb-6">
+        <PlanLimitBanner />
+      </div>
+      
       {/* Header */}
       <div className="mb-8">
         <Button variant="ghost" onClick={() => navigate('/dashboard/vehicles')} className="mb-4">
