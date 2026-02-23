@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, Car, DollarSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -29,7 +29,7 @@ export function CTASection() {
                 Get the best price with our premium exposure.
               </p>
               <Button variant="hero" size="lg" asChild>
-                <Link to="/sell">
+                <Link href="/sell">
                   Start Selling
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
@@ -59,7 +59,7 @@ export function CTASection() {
                 Flexible daily, weekly, and monthly rentals available.
               </p>
               <Button variant="heroOutline" size="lg" className="border-white/30 text-white hover:bg-white hover:text-primary" asChild>
-                <Link to="/vehicles?type=rent">
+                <Link href="/vehicles?type=rent">
                   Browse Rentals
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>

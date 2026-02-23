@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { brands } from '@/data/mockData';
 
@@ -22,7 +22,7 @@ export function BrowseByBrand() {
           {brands.map((brand, index) => (
             <Link
               key={brand.id}
-              to={`/vehicles?brand=${brand.id}`}
+              href={`/vehicles?brand=${brand.id}`}
               className="group animate-fade-in"
               style={{ animationDelay: `${index * 0.05}s` }}
             >
@@ -46,7 +46,7 @@ export function BrowseByBrand() {
         {/* View All */}
         <div className="text-center mt-10">
           <Link 
-            to="/brands" 
+            href="/brands" 
             className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
           >
             View All Brands

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VehicleCard } from '@/components/vehicles/VehicleCard';
@@ -22,7 +22,7 @@ export function FeaturedVehicles() {
             </p>
           </div>
           <Button variant="outline" asChild>
-            <Link to="/vehicles" className="gap-2">
+            <Link href="/vehicles" className="gap-2">
               View All Vehicles
               <ArrowRight className="w-4 h-4" />
             </Link>

@@ -1,5 +1,6 @@
+"use client";
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { 
   Crown, 
   Check, 
@@ -33,7 +34,7 @@ export function UpgradeModal({
   reason = 'general',
   featureName 
 }: UpgradeModalProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { pricingPlans, users, updateUserPlan } = useAdmin();
   const { currentUser } = useVehicles();
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
@@ -198,7 +199,7 @@ export function UpgradeModal({
           </div>
           
           <div className="text-center">
-            <Button variant="ghost" size="sm" onClick={() => navigate('/pricing')}>
+            <Button variant="ghost" size="sm" onClick={() => router.push('/pricing')}>
               Compare all plans
             </Button>
           </div>

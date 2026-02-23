@@ -1,0 +1,12 @@
+{
+  "/brands/page": "app/brands/page.js",
+  "/login/page": "app/login/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/admin/vehicles/page": "app/admin/vehicles/page.js",
+  "/admin/body-types/page": "app/admin/body-types/page.js",
+  "/admin/transmissions/page": "app/admin/transmissions/page.js",
+  "/admin/users/page": "app/admin/users/page.js",
+  "/admin/engine-types/page": "app/admin/engine-types/page.js",
+  "/admin/drive-types/page": "app/admin/drive-types/page.js",
+  "/admin/brands/page": "app/admin/brands/page.js"
+}

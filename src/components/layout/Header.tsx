@@ -1,5 +1,7 @@
+"use client";
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { 
   Car, 
@@ -34,8 +36,8 @@ const mockUser = null; // Set to user object to simulate logged in state
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const isHome = location.pathname === '/';
+  const pathname = usePathname();
+  const isHome = pathname === '/';
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -44,7 +46,7 @@ export function Header() {
       <nav className="container-custom">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
+          <Link href="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center group-hover:scale-105 transition-transform">
               <Car className="w-6 h-6 text-primary-foreground" />
             </div>
@@ -58,7 +60,7 @@ export function Header() {
             {navigation.map((item) => (
               <Link
                 key={item.name}
-                to={item.href}
+                href={item.href}
                 className={`nav-link font-medium ${
                   isHome ? 'text-white/80 hover:text-white' : ''
                 }`}
@@ -85,19 +87,19 @@ export function Header() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem asChild>
-                    <Link to="/dashboard" className="flex items-center gap-2">
+                    <Link href="/dashboard" className="flex items-center gap-2">
                       <LayoutDashboard className="w-4 h-4" />
                       Dashboard
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link to="/dashboard/favorites" className="flex items-center gap-2">
+                    <Link href="/dashboard/favorites" className="flex items-center gap-2">
                       <Heart className="w-4 h-4" />
                       Favorites
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <Link to="/dashboard/settings" className="flex items-center gap-2">
+                    <Link href="/dashboard/settings" className="flex items-center gap-2">
                       <Settings className="w-4 h-4" />
                       Settings
                     </Link>
@@ -112,13 +114,13 @@ export function Header() {
             ) : (
               <>
                 <Button variant={isHome ? 'glass' : 'ghost'} asChild>
-                  <Link to="/login" className="gap-2">
+                  <Link href="/login" className="gap-2">
                     <LogIn className="w-4 h-4" />
                     Sign In
                   </Link>
                 </Button>
                 <Button variant={isHome ? 'hero' : 'default'} asChild>
-                  <Link to="/register">Get Started</Link>
+                  <Link href="/register">Get Started</Link>
                 </Button>
               </>
             )}
@@ -148,7 +150,7 @@ export function Header() {
               {navigation.map((item) => (
                 <Link
                   key={item.name}
-                  to={item.href}
+                  href={item.href}
                   className={`px-4 py-3 rounded-lg font-medium transition-colors ${
                     isHome 
                       ? 'text-white/80 hover:text-white hover:bg-white/10' 
@@ -161,10 +163,10 @@ export function Header() {
               ))}
               <div className="flex gap-2 mt-4 px-4">
                 <Button variant="outline" className="flex-1" asChild>
-                  <Link to="/login">Sign In</Link>
+                  <Link href="/login">Sign In</Link>
                 </Button>
                 <Button className="flex-1" asChild>
-                  <Link to="/register">Register</Link>
+                  <Link href="/register">Register</Link>
                 </Button>
               </div>
             </div>

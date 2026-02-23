@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Car, Truck, CarFront, Sun } from 'lucide-react';
 import { bodyTypes } from '@/data/mockData';
 
@@ -31,7 +31,7 @@ export function BrowseByBodyType() {
             return (
               <Link
                 key={type.id}
-                to={`/vehicles?body=${type.id}`}
+                href={`/vehicles?body=${type.id}`}
                 className="group animate-fade-in"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >

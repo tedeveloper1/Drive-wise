@@ -1,5 +1,6 @@
+"use client";
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Heart, Fuel, Settings2, Users, Calendar, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -74,7 +75,7 @@ export function VehicleCard({ vehicle, variant = 'default' }: VehicleCardProps) 
           </div>
           <div className="flex gap-3">
             <Button asChild className="flex-1">
-              <Link to={`/vehicles/${vehicle.id}`}>View Details</Link>
+              <Link href={`/vehicles/${vehicle.id}`}>View Details</Link>
             </Button>
             <Button variant="outline">Contact Seller</Button>
           </div>
@@ -130,7 +131,7 @@ export function VehicleCard({ vehicle, variant = 'default' }: VehicleCardProps) 
             )}
           </div>
           <Button size="sm" asChild>
-            <Link to={`/vehicles/${vehicle.id}`}>View</Link>
+            <Link href={`/vehicles/${vehicle.id}`}>View</Link>
           </Button>
         </div>
       </div>

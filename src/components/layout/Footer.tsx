@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Car, Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -64,7 +64,7 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="col-span-2">
-            <Link to="/" className="flex items-center gap-2 mb-6">
+            <Link href="/" className="flex items-center gap-2 mb-6">
               <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
                 <Car className="w-6 h-6 text-primary-foreground" />
               </div>
@@ -95,7 +95,7 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
+                  <Link href={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
                     {link.name}
                   </Link>
                 </li>
@@ -108,7 +108,7 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
+                  <Link href={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
                     {link.name}
                   </Link>
                 </li>
@@ -121,7 +121,7 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
+                  <Link href={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
                     {link.name}
                   </Link>
                 </li>
@@ -134,7 +134,7 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.browse.map((link) => (
                 <li key={link.name}>
-                  <Link to={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
+                  <Link href={link.href} className="text-background/70 hover:text-primary transition-colors text-sm">
                     {link.name}
                   </Link>
                 </li>

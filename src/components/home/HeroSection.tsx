@@ -1,5 +1,6 @@
+"use client";
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { Search, Car, Key, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,7 +14,7 @@ import {
 import { brands, bodyTypes } from '@/data/mockData';
 
 export function HeroSection() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [listingType, setListingType] = useState<'buy' | 'rent'>('buy');
   const [selectedBrand, setSelectedBrand] = useState('');
   const [selectedBodyType, setSelectedBodyType] = useState('');
@@ -26,7 +27,7 @@ export function HeroSection() {
     if (selectedBrand) params.set('brand', selectedBrand);
     if (selectedBodyType) params.set('body', selectedBodyType);
     if (priceRange) params.set('price', priceRange);
-    navigate(`/vehicles?${params.toString()}`);
+    router.push(`/vehicles?${params.toString()}`);
   };
 
   return (

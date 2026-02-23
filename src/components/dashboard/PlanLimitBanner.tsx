@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+"use client";
+import Link from 'next/link';
 import { AlertTriangle, Crown, Zap, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -77,7 +78,7 @@ export function PlanLimitBanner({ showUpgrade = true }: PlanLimitBannerProps) {
         
         {showUpgrade && !isUnlimited && (
           <Button asChild className="shrink-0">
-            <Link to="/pricing" className="gap-2">
+            <Link href="/pricing" className="gap-2">
               <Crown className="w-4 h-4" />
               Upgrade Plan
               <ArrowRight className="w-4 h-4" />
